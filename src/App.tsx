@@ -43,7 +43,7 @@ type GalleryItem = {
   alt: string;
 };
 
-const logoPath = '/hb-junk-removal-logo.png';
+const logoPath = '/hb-junk-removal-transparent.png';
 const phoneNumber = '+57 4 3775277';
 const emailAddress = 'thehalfbreed21@yahoo.com';
 const facebookUrl = 'https://www.facebook.com/share/1Cr1AwVqbg/';
@@ -186,7 +186,7 @@ function Loader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 950;
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1650;
     const timer = window.setTimeout(() => setVisible(false), delay);
     return () => window.clearTimeout(timer);
   }, []);
@@ -194,9 +194,12 @@ function Loader() {
   if (!visible) return null;
   return (
     <div className="loader" aria-label="Loading HB Junk Removal" role="status">
-      <div className="loader-ring" />
-      <img src={logoPath} alt="HB Junk Removal" />
-      <p>Clearing the way</p>
+      <div className="loader-emblem">
+        <span className="loader-ring loader-ring-outer" />
+        <span className="loader-ring loader-ring-inner" />
+        <img src={logoPath} alt="HB Junk Removal" />
+      </div>
+      <div className="loader-caption"><span>Making room for what matters</span><div className="loader-road"><i /><Truck size={21} /></div></div>
     </div>
   );
 }
@@ -221,7 +224,6 @@ function Header({ route, navigate }: { route: Route; navigate: (route: Route) =>
       <div className="container header-inner">
         <button className="brand" onClick={() => go('/')} aria-label="HB Junk Removal home">
           <img src={logoPath} alt="HB Junk Removal logo" />
-          <span><strong>HB</strong><small>Junk Removal</small></span>
         </button>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
           {links.map((link) => (
@@ -251,7 +253,6 @@ function Footer({ navigate }: { navigate: (route: Route) => void }) {
         <div className="footer-brand">
           <button className="brand footer-logo" onClick={() => go('/')}>
             <img src={logoPath} alt="HB Junk Removal logo" />
-            <span><strong>HB</strong><small>Junk Removal</small></span>
           </button>
           <p>Your local solution for junk removal and property cleanup throughout Kosciusko County, Indiana.</p>
           <a className="facebook-link" href={facebookUrl} target="_blank" rel="noopener noreferrer"><Facebook size={16} /> Follow us on Facebook <ArrowUpRight size={14} /></a>
@@ -302,7 +303,7 @@ function HomePage({ navigate }: { navigate: (route: Route) => void }) {
   useReveal();
   return <>
     <main>
-      <section className="home-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(23, 25, 28, .96) 0%, rgba(23, 25, 28, .78) 43%, rgba(23, 25, 28, .2) 100%), url(${images.hero})` }}>
+      <section className="home-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(7, 19, 25, .68) 0%, rgba(7, 19, 25, .15) 55%, rgba(7, 19, 25, .58) 100%), url(${images.hero})` }}>
         <div className="container hero-content" data-reveal><span className="eyebrow light"><span />Kosciusko County, Indiana</span><h1>Clear the clutter.<br /><em>Keep your space.</em></h1><p>Professional junk removal and property cleanup for homes, projects, and everything in between.</p><div className="hero-actions"><Button onClick={() => navigate('/contact')}>Get a free quote</Button><button className="text-link light-link" onClick={() => navigate('/services')}>Explore services <ArrowRight size={17} /></button></div><div className="hero-note"><ShieldCheck size={18} /><span>Simple, local, and built around your cleanup needs.</span></div></div>
         <div className="hero-stamp"><div className="stamp-inner"><Truck size={25} /><span>HB<br /><small>JUNK REMOVAL</small></span></div></div>
         <div className="hero-scroll"><span>Scroll to explore</span><span className="scroll-line" /></div>
