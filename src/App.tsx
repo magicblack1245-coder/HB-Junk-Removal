@@ -43,7 +43,7 @@ type GalleryItem = {
   alt: string;
 };
 
-const logoPath = 'https://cdn.builder.io/api/v1/image/assets%2F6d4f28ebde214f6f818467de9af4c5a5%2F9f2d45153c6e4d5aa9e791683b93baf8?format=webp&width=800&height=1200';
+const logoPath = '/hb-junk-removal-transparent.png';
 const phoneNumber = '+57 4 3775277';
 const emailAddress = 'thehalfbreed21@yahoo.com';
 const facebookUrl = 'https://www.facebook.com/share/1Cr1AwVqbg/';
