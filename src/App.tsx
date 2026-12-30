@@ -302,7 +302,7 @@ function HomePage({ navigate }: { navigate: (route: Route) => void }) {
   useReveal();
   return <>
     <main>
-      <section className="home-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(23, 25, 28, .96) 0%, rgba(23, 25, 28, .78) 43%, rgba(23, 25, 28, .2) 100%), url(${images.hero})` }}>
+      <section className="home-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(7, 19, 25, .68) 0%, rgba(7, 19, 25, .15) 55%, rgba(7, 19, 25, .58) 100%), url(${images.hero})` }}>
         <div className="container hero-content" data-reveal><span className="eyebrow light"><span />Kosciusko County, Indiana</span><h1>Clear the clutter.<br /><em>Keep your space.</em></h1><p>Professional junk removal and property cleanup for homes, projects, and everything in between.</p><div className="hero-actions"><Button onClick={() => navigate('/contact')}>Get a free quote</Button><button className="text-link light-link" onClick={() => navigate('/services')}>Explore services <ArrowRight size={17} /></button></div><div className="hero-note"><ShieldCheck size={18} /><span>Simple, local, and built around your cleanup needs.</span></div></div>
         <div className="hero-stamp"><div className="stamp-inner"><Truck size={25} /><span>HB<br /><small>JUNK REMOVAL</small></span></div></div>
         <div className="hero-scroll"><span>Scroll to explore</span><span className="scroll-line" /></div>
