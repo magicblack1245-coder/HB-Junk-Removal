@@ -183,17 +183,19 @@ function useReveal() {
 }
 
 function Loader() {
-  const [visible, setVisible] = useState(true);
+  const [phase, setPhase] = useState<'visible' | 'exiting' | 'hidden'>(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'hidden' : 'visible',
+  );
 
   useEffect(() => {
-    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1650;
-    const timer = window.setTimeout(() => setVisible(false), delay);
+    if (phase === 'hidden') return;
+    const timer = window.setTimeout(() => setPhase(phase === 'visible' ? 'exiting' : 'hidden'), phase === 'visible' ? 1200 : 550);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [phase]);
 
-  if (!visible) return null;
+  if (phase === 'hidden') return null;
   return (
-    <div className="loader" aria-label="Loading HB Junk Removal" role="status">
+    <div className={phase === 'exiting' ? 'loader is-exiting' : 'loader'} aria-label="Loading HB Junk Removal" role="status">
       <div className="loader-emblem">
         <span className="loader-ring loader-ring-outer" />
         <span className="loader-ring loader-ring-inner" />
